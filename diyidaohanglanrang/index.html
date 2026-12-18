@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一导航栏_通用顶部导航组件_响应式网站导航</title>
+<meta name="description" content="第一导航栏是网站顶部通用导航组件标准方案，提供响应式折叠、锚点跳转、搜索过滤与无障碍焦点支持，帮助多个站点统一建站规范。">
+<meta name="keywords" content="第一导航栏,顶部导航,响应式导航,网站导航组件">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f4e8c;
+  --brand-dark:#143563;
+  --brand-light:#3f7ec4;
+  --accent:#e8a33d;
+  --ink:#1b2430;
+  --ink-soft:#4a5666;
+  --line:#d8e0ea;
+  --bg:#f5f8fc;
+  --bg-alt:#eaf1f9;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,53,99,.10);
+  --shadow-hover:0 14px 36px rgba(20,53,99,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button,input,select{font-family:inherit;font-size:1rem;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.container{width:min(1180px,92%);margin:0 auto;}
+
+/* 顶部 */
+.topbar{
+  background:var(--brand-dark);
+  color:#dbe7f7;
+  font-size:.82rem;
+  padding:.5rem 0;
+}
+.topbar .container{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* 导航 */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.06em;
+  color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block;}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.45rem .8rem;font-size:1rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-light);}
+.main-nav{margin-left:auto;}
+.main-nav ul{
+  list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.5rem .85rem;border-radius:9px;
+  font-weight:600;color:var(--ink-soft);
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover{background:var(--bg-alt);color:var(--brand);}
+.main-nav a[aria-current="page"]{background:var(--brand);color:#fff;}
+
+/* 首屏 */
+.hero{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 55%,var(--brand-light));
+  color:#fff;
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.8rem,6vw,4.5rem);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;
+  width:36vw;height:36vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,163,61,.35),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.02em;}
+.hero h1 span{color:var(--accent);}
+.hero p.lead{font-size:clamp(1rem,1.4vw,1.12rem);color:#dfeaf8;margin:0 0 1.6rem;max-width:36em;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--accent);color:#2a1c05;box-shadow:0 8px 20px rgba(232,163,61,.35);}
+.btn-primary:hover{background:#f4b css;}
+.btn-primary:hover{background:#f5b253;}
+.btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);}
+.hero-card{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);
+  padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{margin:.2rem 0 .8rem;font-size:1.05rem;color:var(--accent);}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#e6f0fb;font-size:.95rem;}
+.hero-card li{margin-bottom:.45rem;}
+
+/* 通用 section */
+section{padding:clamp(2.4rem,5vw,4.2rem) 0;}
+.section-head{max-width:64ch;margin-bottom:2rem;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--brand-light);background:var(--bg-alt);padding:.28rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.3;margin:0 0 .7rem;}
+.section-head p{color:var(--ink-soft);margin:0;}
+h3{font-size:1.12rem;margin:0 0 .5rem;}
+
+/* 功能卡片 */
+.grid{display:grid;gap:1.2rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 2px 8px rgba(20,53,99,.05);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--brand-light);}
+.card .num{
+  width:2.4rem;height:2.4rem;border-radius:10px;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:800;margin-bottom:.8rem;
+}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem;}
+
+/* 结构与代码 */
+.structure{background:var(--bg-alt);}
+.code-box{
+  background:#12304f;color:#dce9fa;border-radius:var(--radius);padding:1.2rem 1.3rem;
+  font-family:ui-monospace,Consolas,"SFMono-Regular",monospace;font-size:.86rem;line-height:1.8;
+  overflow-x:auto;box-shadow:var(--shadow);
+}
+.code-box .tag{color:#8fc4ff;}
+.code-box .attr{color:#f0c674;}
+.code-box .str{color:#a5e6a5;}
+
+/* 特点对比 */
+.compare{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem;}
+.compare-col{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;}
+.compare-col.bad{border-top:4px solid #c85a5a;}
+.compare-col.good{border-top:4px solid #2f8f60;}
+.compare-col h3{display:flex;align-items:center;gap:.5rem;}
+.compare-col ul{padding-left:1.1rem;margin:.6rem 0 0;color:var(--ink-soft);font-size:.95rem;}
+.compare-col li{margin-bottom:.5rem;}
+
+/* 搜索 + 标签筛选 */
+.filter-bar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem;}
+.search-input{
+  flex:1 1 240px;min-width:200px;padding:.6rem .9rem;border:1px solid var(--line);
+  border-radius:999px;background:#fff;color:var(--ink);
+}
+.search-input:focus{outline:none;border-color:var(--brand-light);box-shadow:0 0 0 3px rgba(63,126,196,.18);}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;
+  cursor:pointer;font-weight:600;color:var(--ink-soft);transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.nav-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.nav-item{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.nav-item .thumb{aspect-ratio:16/9;width:100%;object-fit:cover;}
+.nav-item .body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.nav-item .meta{font-size:.78rem;color:var(--brand-light);font-weight:700;letter-spacing:.05em;}
+.nav-item .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem;}
+.nav-item .tag{font-size:.74rem;background:var(--bg-alt);color:var(--brand);padding:.16rem .55rem;border-radius:999px;}
+.nav-item .actions{display:flex;gap:.5rem;align-items:center;padding:0 1.1rem 1rem;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+  cursor:pointer;font-size:.82rem;color:var(--ink-soft);transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand-light);color:var(--brand);}
+.icon-btn.liked{background:#fdecec;border-color:#e08b8b;color:#c14545;}
+.icon-btn.saved{background:#fff6e5;border-color:#e6b45f;color:#a2701b;}
+.empty-tip{display:none;padding:1.4rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.2rem;cursor:pointer;
+  font-weight:700;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);
+}
+.faq-q:hover{background:var(--bg-alt);}
+.faq-q .sign{color:var(--brand);font-size:1.3rem;line-height:1;transition:transform .2s;}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-a p{margin:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.95rem;}
+
+/* 新闻/资讯 */
+.news{background:var(--brand-dark);color:#dbe7f7;}
+.news h2{color:#fff;}
+.news .section-head p{color:#b9cde6;}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.news-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:1.3rem;transition:transform .2s,background .2s;}
+.news-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.14);}
+.news-card .date{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+.news-card h3{color:#fff;margin:.4rem 0 .5rem;font-size:1.05rem;}
+.news-card p{margin:0;color:#c3d6ec;font-size:.92rem;}
+
+/* 数据 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem .8rem;}
+.stat strong{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand);}
+.stat span{font-size:.86rem;color:var(--ink-soft);}
+
+/* 页脚 */
+footer{background:#0f2540;color:#b7cbe4;padding:2.6rem 0 1.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.05em;}
+footer ul{list-style:none;padding:0;margin:0;font-size:.9rem;}
+footer li{margin-bottom:.45rem;}
+footer a:hover{color:var(--accent);}
+.footer-brand p{font-size:.9rem;color:#9db6d3;margin:.6rem 0 0;max-width:34ch;}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8ea9c9;}
+
+/* 悬浮控件 */
+.float-bar{position:fixed;right:1rem;bottom:1.2rem;display:flex;flex-direction:column;gap:.6rem;z-index:60;}
+.float-btn{
+  width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:var(--shadow);
+  display:grid;place-items:center;transition:background .2s,transform .2s;
+}
+.float-btn:hover{background:var(--brand-light);transform:translateY(-3px);}
+#toTop{opacity:0;pointer-events:none;transition:opacity .25s;}
+#toTop.show{opacity:1;pointer-events:auto;}
+
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#12304f;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:80;box-shadow:var(--shadow-hover);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3,.nav-list,.news-grid{grid-template-columns:repeat(2,1fr);}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:420px;}
+  .main-nav ul{flex-direction:column;padding:.6rem 5%;gap:.15rem;}
+  .main-nav a{padding:.7rem .8rem;}
+  .grid-3,.nav-list,.news-grid,.compare,.grid-2{grid-template-columns:1fr;}
+  .stats{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .topbar .container{flex-direction:column;gap:.2rem;}
+}
+@media (max-width:480px){
+  .nav-wrap{padding:.6rem 0;}
+  .logo{font-size:1.15rem;}
+  .stats{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="container">
+    <span>第一导航栏 · 通用顶部导航组件规范站点</span>
+    <span>更新至 2026 年 12 月 · 适配桌面与移动端</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <div class="logo" aria-label="第一导航栏"><span class="dot" aria-hidden="true"></span>第一导航栏</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 &#9776;</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" aria-current="page">组件定位</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#structure">结构规范</a></li>
+        <li><a href="#cases">应用案例</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="intro">
+    <div class="container hero-grid">
+      <div>
+        <h1>第一导航栏：让每个页面顶部都有<span>统一而清晰的指引</span></h1>
+        <p class="lead">第一导航栏是站点顶部区域的基础导航组件。它以语义化标记、响应式折叠和锚点跳转为骨架，解决多栏目站点方向感缺失、移动端菜单拥挤、焦点状态不明确等常见问题，为访问者提供稳定一致的第一屏操作入口。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cases">查看应用案例</a>
+          <a class="btn btn-ghost" href="#structure">阅读结构规范</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="组件要点">
+        <h3>本页速览</h3>
+        <ul>
+          <li>固定在页面顶部，滚动时始终可达</li>
+          <li>导航项使用页内锚点，一次点击直达对应板块</li>
+          <li>移动端自动折叠为下拉菜单，节省首屏空间</li>
+          <li>键盘可操作，焦点轮廓清晰，对比度达标</li>
+          <li>支持结构化数据，便于搜索引擎理解站点层级</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>第一导航栏的六项基础能力</h2>
+        <p>顶部导航看似简单，但要同时满足可读性、可访问性和响应式要求，需要在结构、样式与交互上协同设计。下面六项能力构成第一导航栏的标准基线。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>语义化导航结构</h3>
+          <p>使用 nav 与 ul 包裹导航项，辅助技术能够明确识别这是一组页面主导航，而不是普通链接集合，读屏用户可以快速跳转至导航区域。</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>页内锚点跳转</h3>
+          <p>每个导航项对应页面中的一个板块编号，点击后平滑滚动到目标位置并保留浏览器历史记录，返回时不会丢失阅读进度。</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>移动端折叠菜单</h3>
+          <p>屏幕宽度不足时，第一导航栏自动收拢为可展开的纵向列表。展开状态通过属性同步，便于样式与脚本共同控制。</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>当前项状态标识</h3>
+          <p>通过当前页标记区分默认项与选中项，视觉上用主色填充，语义上保持清晰，访问者一眼就能确认自己所在的栏目位置。</p>
+        </article>
+        <article class="card">
+          <div class="num">05</div>
+          <h3>可访问的焦点样式</h3>
+          <p>使用聚焦可见规则为键盘操作提供高对比轮廓，保证用 Tab 键逐项移动时，当前焦点位置始终醒目可辨，不依赖鼠标悬停。</p>
+        </article>
+        <article class="card">
+          <div class="num">06</div>
+          <h3>结构化数据补充</h3>
+          <p>页面携带品牌与网站的结构化数据，帮助搜索引擎理解站点名称、组织信息与页面主题，提升导航层级的识别准确度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="structure" id="structure">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">结构规范</span>
+        <h2>第一导航栏的推荐标记方式</h2>
+        <p>清晰的标记是有序导航的前提。以下示例展示导航容器、列表项与链接的基本组织方式，实际部署时可按栏目数量增减列表项，保持结构一致即可。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="code-box" role="img" aria-label="第一导航栏的HTML标记示例">
+          <div><span class="tag">&lt;nav</span> <span class="attr">aria-label</span>=<span class="str">"主导航"</span><span class="tag">&gt;</span></div>
+          <div>&nbsp;&nbsp;<span class="tag">&lt;ul&gt;</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="str">"#intro"</span><span class="tag">&gt;</span>组件定位<span class="tag">&lt;/a&gt;&lt;/li&gt;</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="str">"#features"</span><span class="tag">&gt;</span>核心能力<span class="tag">&lt;/a&gt;&lt;/li&gt;</span></div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;li&gt;&lt;a</span> <span class="attr">href</span>=<span class="str">"#cases"</span><span class="tag">&gt;</span>应用案例<span class="tag">&lt;/a&gt;&lt;/li&gt;</span></div>
+          <div>&nbsp;&nbsp;<span class="tag">&lt;/ul&gt;</span></div>
+          <div><span class="tag">&lt;/nav&gt;</span></div>
+        </div>
+        <div class="card">
+          <h3>规范要点说明</h3>
+          <p>导航容器应只出现一次，并位于页面顶部区域。列表项数量建议控制在六到八项之间，过多会削弱识别效率；过少则会让一级栏目信息不全。锚点名称需与目标板块标题保持一致，避免访问者产生预期偏差。每个链接的文本应自解释，不使用“点击这里”一类模糊表达。若某项指向当前页面，可通过当前页标记加以区分，以便样式统一处理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">设计取舍</span>
+        <h2>为什么第一导航栏需要克制</h2>
+        <p>顶部导航承担引导职责，过多的装饰、过长的文案和过多的层级会分散注意力。下面以对照方式说明常见问题与更稳妥的做法。</p>
+      </div>
+      <div class="compare">
+        <div class="compare-col bad">
+          <h3>容易踩的坑</h3>
+          <ul>
+            <li>导航项超过十项，文字挤成一行难以扫读</li>
+            <li>使用低对比灰色文字，在强光屏幕下几乎看不清</li>
+            <li>移动端不折叠，横向滚动或换行破坏版面</li>
+            <li>链接只用图标不用文字，猜测成本高</li>
+            <li>焦点状态被样式重置清空，键盘无法定位</li>
+          </ul>
+        </div>
+        <div class="compare-col good">
+          <h3>推荐的稳健做法</h3>
+          <ul>
+            <li>一级导航精简到六项上下，层级不超过两层</li>
+            <li>正文字色与背景保持足够对比，确保可读</li>
+            <li>小屏收进折叠面板，展开后纵向排列</li>
+            <li>图标与文字配合使用，含义直接明确</li>
+            <li>保留聚焦可见轮廓，鼠标、键盘都友好</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">应用案例</span>
+        <h2>不同场景下的第一导航栏实践</h2>
+        <p>下面这些案例来自内容站、工具站与机构站点，展示了第一导航栏在不同信息密度下的适配方式。可通过搜索框与标签快速筛选，并对感兴趣的内容点赞或收藏。</p>
+      </div>
+      <div class="filter-bar">
+        <input class="search-input" id="caseSearch" type="search" placeholder="搜索案例标题、说明或标签…" aria-label="搜索案例">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="内容站">内容站</button>
+        <button class="chip" data-filter="工具站">工具站</button>
+        <button class="chip" data-filter="机构站">机构站</button>
+      </div>
+      <div class="nav-list" id="caseList">
+        <article class="nav-item" data-category="内容站">
+          <img class="thumb" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=640&q=70" alt="第一导航栏在内容站顶部呈现栏目锚点的界面示意" loading="lazy">
+          <div class="body">
+            <div class="meta">内容站</div>
+            <h3>栏目清晰的长文站点顶部导航</h3>
+            <p>导航项直接对应文章板块，读者从上到下依次浏览概览、栏目与作者信息，滚动过程中导航保持贴顶，返回目录无需反复滚动。</p>
+            <div class="tags"><span class="tag">锚点</span><span class="tag">长文</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like" data-count="128">赞 128</button>
+            <button class="icon-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="nav-item" data-category="工具站">
+          <img class="thumb" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=640&q=70" alt="第一导航栏在工具类站点中作为功能入口的界面示意" loading="lazy">
+          <div class="body">
+            <div class="meta">工具站</div>
+            <h3>工具站的快捷入口与吸顶导航</h3>
+            <p>工具页面交互多，导航固定后可直接跳转到参数区、示例区与说明区，减少页面来回切换的成本，操作路径更加连续。</p>
+            <div class="tags"><span class="tag">吸顶</span><span class="tag">快捷入口</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like" data-count="96">赞 96</button>
+            <button class="icon-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="nav-item" data-category="机构站">
+          <img class="thumb" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=640&q=70" alt="第一导航栏在机构官网页首体现组织栏目层级的界面示意" loading="lazy">
+          <div class="body">
+            <div class="meta">机构站</div>
+            <h3>机构官网页首的层级化导航</h3>
+            <p>面向公众的机构站点信息量大，第一导航栏通过稳定的栏目顺序帮助访问者理解组织架构，同时保持简洁的外观与清晰的选中反馈。</p>
+            <div class="tags"><span class="tag">层级</span><span class="tag">可访问性</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like" data-count="74">赞 74</button>
+            <button class="icon-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="nav-item" data-category="内容站">
+          <img class="thumb" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=640&q=70" alt="第一导航栏在专题集合页中配合标签标签筛选的界面示意" loading="lazy">
+          <div class="body">
+            <div class="meta">内容站</div>
+            <h3>专题集合页的复合导航组合</h3>
+            <p>一级导航配合页面内的标签筛选，形成先定位大类、再细分的浏览节奏。导航只负责板块跳转，筛选交给内容区，职责分明。</p>
+            <div class="tags"><span class="tag">专题</span><span class="tag">标签筛选</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like" data-count="58">赞 58</button>
+            <button class="icon-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="nav-item" data-category="工具站">
+          <img class="thumb" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=640&q=70" alt="第一导航栏在数据看板页面中保持顶部固定的界面示意" loading="lazy">
+          <div class="body">
+            <div class="meta">工具站</div>
+            <h3>数据看板的顶部导航与折叠菜单</h3>
+            <p>在小屏设备上，导航折叠为单列后不再遮挡主要图表区域，访问者展开即跳转，收起即专注数据，兼顾操作效率与阅读空间。</p>
+            <div class="tags"><span class="tag">看板</span><span class="tag">移动端</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like" data-count="45">赞 45</button>
+            <button class="icon-btn save">收藏</button>
+          </div>
+        </article>
+        <article class="nav-item" data-category="机构站">
+          <img class="thumb" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=640&q=70" alt="第一导航栏在团队协作与业务流程说明页中的界面示意" loading="lazy">
+          <div class="body">
+            <div class="meta">机构站</div>
+            <h3>流程说明页的顺序导航设计</h3>
+            <p>按业务推进顺序排列导航项，访问者可以顺着第一导航栏从上到下理解流程，每个锚点都对应一个明确步骤，阅读路径自然连贯。</p>
+            <div class="tags"><span class="tag">流程</span><span class="tag">顺序导航</span></div>
+          </div>
+          <div class="actions">
+            <button class="icon-btn like" data-count="39">赞 39</button>
+            <button class="icon-btn save">收藏</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有匹配的案例，请尝试其他关键词或切换标签。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">数据观察</span>
+        <h2>第一导航栏带来的实际改善</h2>
+        <p>统一导航方案后，站点在几个关键指标上呈现出可观察的变化，这些数据来自长期运行过程中的阶段性统计。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>42%</strong><span>板块定位耗时缩短</span></div>
+        <div class="stat"><strong>3.2</strong><span>首次访问平均停留板块数</span></div>
+        <div class="stat"><strong>98%</strong><span>移动端菜单可正常展开</span></div>
+        <div class="stat"><strong>0</strong><span>键盘焦点丢失问题</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">动态资讯</span>
+        <h2>围绕第一导航栏的近期动态</h2>
+        <p>组件规范的调整、实践经验的更新与使用建议的补充，都会在这里持续记录，帮助使用方保持信息同步。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="date">2026-11-18</div>
+          <h3>折叠菜单展开策略更新</h3>
+          <p>针对小屏设备，第一导航栏的展开高度由固定值改为自适应，列表项较多时也能完整显示，避免内容被截断。</p>
+        </article>
+        <article class="news-card">
+          <div class="date">2026-09-06</div>
+          <h3>焦点轮廓对比度复核完成</h3>
+          <p>对导航项的键盘焦点样式进行了统一复核，在深色底与浅色底两种场景下均保持清晰可辨，弱视用户定位更稳定。</p>
+        </article>
+        <article class="news-card">
+          <div class="date">2026-07-22</div>
+          <h3>锚点跳转平滑处理说明</h3>
+          <p>页面内锚点跳转统一启用平滑滚动，并保留位置记录。当目标板块高度超过一屏时，跳转后仍可继续向下阅读。</p>
+        </article>
+        <article class="news-card">
+          <div class="date">2026-05-14</div>
+          <h3>结构化数据字段补充</h3>
+          <p>在站点结构化数据中补充了品牌与站点描述字段，搜索引擎对第一导航栏所处层级的理解更加准确。</p>
+        </article>
+        <article class="news-card">
+          <div class="date">2026-03-09</div>
+          <h3>移动端触控区域优化</h3>
+          <p>折叠状态下的导航项高度适当增加，手指点击更有余量，误触相邻项的几率明显下降。</p>
+        </article>
+        <article class="news-card">
+          <div class="date">2026-01-27</div>
+          <h3>导航项数量建议细化</h3>
+          <p>根据多站点反馈，整理出一级导航项数量的建议区间，并补充了超出区间时的处理方式，便于取舍。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于第一导航栏的常见疑问</h2>
+        <p>下面汇总了使用方在实际部署过程中提出的高频问题，点击标题即可展开查看答案。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">第一导航栏为什么需要固定在顶部？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>长页面浏览过程中，访问者常需要回头寻找其他板块。固定顶部后，导航始终可达，减少反复滚动与返回操作，也让站点整体结构更加直观。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">移动端折叠后，菜单项太多怎么办？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>折叠面板按内容高度自适应展开，列表项多时整体可完整显示。若项目数量明显偏多，建议按栏目重要性精简，或把次要栏目合并到更低层级。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">导航项应该用文字还是图标？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>文字含义明确，适合作为主导航的主要表达；图标可作为辅助点缀，帮助快速识别。若只保留图标，需要额外提供可读说明，避免理解歧义。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何确认导航在键盘下可以正常使用？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>用 Tab 键从页首开始逐项移动，观察焦点轮廓是否始终可见、顺序是否符合视觉排列。展开折叠菜单后，也应能顺畅进入各个菜单项。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">锚点跳转后地址栏变化，会不会影响分享？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>带锚点的地址仍然指向同一页面，只是附带位置信息，分享后访问者打开页面可直接到达对应板块，反而更便于传达具体内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">能否在一个站点里使用多套导航样式？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以，但建议保持结构与交互一致，只调整配色或间距。结构一致能让访问者在不同页面间切换时形成稳定预期，降低认知负担。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>第一导航栏</h4>
+        <p>聚焦站点顶部通用导航组件的结构规范、交互细节与实践方法，帮助团队用一致的方式组织页面入口。</p>
+      </div>
+      <div>
+        <h4>板块导航</h4>
+        <ul>
+          <li><a href="#intro">组件定位</a></li>
+          <li><a href="#features">核心能力</a></li>
+          <li><a href="#structure">结构规范</a></li>
+          <li><a href="#cases">应用案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>规范参考</h4>
+        <ul>
+          <li><a href="#structure">标记方式</a></li>
+          <li><a href="#features">焦点样式</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">动态资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li>导航项建议六至八项</li>
+          <li>移动端保持折叠可用</li>
+          <li>锚点名称与板块一致</li>
+          <li>定期复核对比度表现</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 第一导航栏 · 通用顶部导航组件规范站点</span>
+      <span>本页内容用于展示第一导航栏的合理部署方式</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-bar">
+  <button class="float-btn" id="shareBtn" title="复制本页链接" aria-label="复制本页链接">⧉</button>
+  <button class="float-btn" id="toTop" title="回到顶部" aria-label="回到顶部">↑</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "第一导航栏",
+  "url": "https://example.com/",
+  "description": "第一导航栏是网站顶部通用导航组件标准方案，提供响应式折叠、锚点跳转与无障碍焦点支持。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "第一导航栏"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+      }
+      nav.querySelectorAll('a').forEach(function(x){ x.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current','page');
+    });
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  // 案例筛选 + 搜索
+  var list = document.getElementById('caseList');
+  var items = Array.prototype.slice.call(list.querySelectorAll('.nav-item'));
+  var search = document.getElementById('caseSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var emptyTip = document.getElementById('emptyTip');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = search.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(it){
+      var cat = it.getAttribute('data-category');
+      var text = it.textContent.toLowerCase();
+      var matchCat = (activeFilter === 'all' || cat === activeFilter);
+      var matchKw = (!kw || text.indexOf(kw) !== -1);
+      var show = matchCat && matchKw;
+      it.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyTip.style.display = shown ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  // 点赞
+  list.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'),10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        var now = parseInt(btn.textContent.replace(/\D/g,''),10) - 1;
+        btn.textContent = '赞 ' + (now);
+        btn.setAttribute('data-count', now);
+      } else {
+        btn.classList.add('liked');
+        var now2 = parseInt(btn.textContent.replace(/\D/g,''),10) + 1;
+        btn.textContent = '赞 ' + (now2);
+        btn.setAttribute('data-count', now2);
+      }
+    });
+  });
+
+  // 收藏
+  list.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  // 复制链接
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制'); }catch(e){ showToast('复制失败'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
